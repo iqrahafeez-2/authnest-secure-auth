@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="AuthNest demonstrates secure signup, login, JWT cookie authentication, protected pages, and logout."
+  />
+  <title>AuthNest | Secure Authentication Flow</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/static/css/styles.css" />
+</head>
+
+<body class="auth-body">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/" aria-label="AuthNest home">
+        <span class="brand-mark" aria-hidden="true">AN</span>
+        <span>AuthNest</span>
+      </a>
+
+      <div class="header-meta">
+        <span id="backendStatus" class="backend-status">
+          <span class="status-dot"></span>
+          Checking backend
+        </span>
+        <a class="button button-secondary button-small" href="/docs" target="_blank">
+          API docs
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="auth-main">
+    <div class="auth-glow auth-glow-one"></div>
+    <div class="auth-glow auth-glow-two"></div>
+
+    <div class="container auth-layout">
+      <section class="auth-intro">
+        <span class="eyebrow">Week 2 authentication project</span>
+        <h1>Secure access without a complicated experience.</h1>
+        <p>
+          AuthNest connects polished signup and login forms to a FastAPI
+          backend that hashes passwords, issues expiring JWTs, protects private
+          pages, and clears sessions on logout.
+        </p>
+
+        <div class="security-list">
+          <article>
+            <span class="security-number">01</span>
+            <div>
+              <strong>Passwords are never stored directly</strong>
+              <p>The backend saves an Argon2 hash instead of plain text.</p>
+            </div>
+          </article>
+
+          <article>
+            <span class="security-number">02</span>
+            <div>
+              <strong>JWT session with expiration</strong>
+              <p>A signed token identifies the logged-in account.</p>
+            </div>
+          </article>
+
+          <article>
+            <span class="security-number">03</span>
+            <div>
+              <strong>Protected route enforcement</strong>
+              <p>Unauthenticated visitors are redirected back to login.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="flow-preview" aria-label="Authentication flow">
+          <span>Signup</span>
+          <b>→</b>
+          <span>Login</span>
+          <b>→</b>
+          <span>Dashboard</span>
+          <b>→</b>
+          <span>Logout</span>
+        </div>
+      </section>
+
+      <section class="auth-card" aria-label="Authentication forms">
+        <div class="auth-card-heading">
+          <div>
+            <span>Account access</span>
+            <h2 id="cardTitle">Welcome back</h2>
+          </div>
+          <span class="secure-pill">Secure flow</span>
+        </div>
+
+        <div class="form-tabs" role="tablist" aria-label="Authentication options">
+          <button
+            id="loginTab"
+            class="form-tab is-active"
+            type="button"
+            role="tab"
+            aria-selected="true"
+            aria-controls="loginPanel"
+          >
+            Login
+          </button>
+          <button
+            id="signupTab"
+            class="form-tab"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="signupPanel"
+          >
+            Create account
+          </button>
+        </div>
+
+        <div id="formMessage" class="form-message" role="status" aria-live="polite"></div>
+
+        <section id="loginPanel" class="form-panel" role="tabpanel">
+          <form id="loginForm" novalidate>
+            <label class="field" for="loginEmail">
+              <span>Email address</span>
+              <input
+                id="loginEmail"
+                name="email"
+                type="email"
+                autocomplete="email"
+                placeholder="you@example.com"
+                required
+              />
+              <small class="field-error" id="loginEmailError"></small>
+            </label>
+
+            <label class="field" for="loginPassword">
+              <span>Password</span>
+              <span class="password-shell">
+                <input
+                  id="loginPassword"
+                  name="password"
+                  type="password"
+                  autocomplete="current-password"
+                  placeholder="Enter your password"
+                  required
+                />
+                <button
+                  class="password-toggle"
+                  type="button"
+                  data-toggle-password="loginPassword"
+                  aria-label="Show login password"
+                >
+                  Show
+                </button>
+              </span>
+              <small class="field-error" id="loginPasswordError"></small>
+            </label>
+
+            <button id="loginButton" class="button button-primary button-full" type="submit">
+              Login securely
+            </button>
+          </form>
+
+          <p class="switch-prompt">
+            New here?
+            <button type="button" data-open-tab="signup">Create an account</button>
+          </p>
+        </section>
+
+        <section id="signupPanel" class="form-panel hidden" role="tabpanel">
+          <form id="signupForm" novalidate>
+            <label class="field" for="signupName">
+              <span>Full name</span>
+              <input
+                id="signupName"
+                name="full_name"
+                type="text"
+                autocomplete="name"
+                minlength="2"
+                maxlength="80"
+                placeholder="Iqra Hafeez"
+                required
+              />
+              <small class="field-error" id="signupNameError"></small>
+            </label>
+
+            <label class="field" for="signupEmail">
+              <span>Email address</span>
+              <input
+                id="signupEmail"
+                name="email"
+                type="email"
+                autocomplete="email"
+                placeholder="you@example.com"
+                required
+              />
+              <small class="field-error" id="signupEmailError"></small>
+            </label>
+
+            <label class="field" for="signupPassword">
+              <span>Create password</span>
+              <span class="password-shell">
+                <input
+                  id="signupPassword"
+                  name="password"
+                  type="password"
+                  autocomplete="new-password"
+                  maxlength="128"
+                  placeholder="Use at least 8 characters"
+                  required
+                />
+                <button
+                  class="password-toggle"
+                  type="button"
+                  data-toggle-password="signupPassword"
+                  aria-label="Show signup password"
+                >
+                  Show
+                </button>
+              </span>
+              <small class="field-error" id="signupPasswordError"></small>
+            </label>
+
+            <div class="password-rules" id="passwordRules" aria-label="Password requirements">
+              <span data-rule="length">8+ characters</span>
+              <span data-rule="lowercase">Lowercase letter</span>
+              <span data-rule="uppercase">Uppercase letter</span>
+              <span data-rule="number">Number</span>
+            </div>
+
+            <label class="field" for="confirmPassword">
+              <span>Confirm password</span>
+              <span class="password-shell">
+                <input
+                  id="confirmPassword"
+                  name="confirm_password"
+                  type="password"
+                  autocomplete="new-password"
+                  maxlength="128"
+                  placeholder="Enter the password again"
+                  required
+                />
+                <button
+                  class="password-toggle"
+                  type="button"
+                  data-toggle-password="confirmPassword"
+                  aria-label="Show confirmed password"
+                >
+                  Show
+                </button>
+              </span>
+              <small class="field-error" id="confirmPasswordError"></small>
+            </label>
+
+            <label class="agreement">
+              <input id="termsInput" type="checkbox" />
+              <span>
+                I understand that this is an internship authentication demo.
+              </span>
+            </label>
+            <small class="field-error" id="termsError"></small>
+
+            <button id="signupButton" class="button button-primary button-full" type="submit">
+              Create secure account
+            </button>
+          </form>
+
+          <p class="switch-prompt">
+            Already registered?
+            <button type="button" data-open-tab="login">Login instead</button>
+          </p>
+        </section>
+
+        <div class="token-note">
+          <strong>Secure token storage</strong>
+          <p>
+            The JWT is stored in an HttpOnly SameSite cookie. Frontend
+            JavaScript cannot read it; the browser attaches it automatically.
+          </p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <a class="brand footer-brand" href="/">
+          <span class="brand-mark" aria-hidden="true">AN</span>
+          <span>AuthNest</span>
+        </a>
+        <p>Authentication flow project built by Iqra Hafeez.</p>
+      </div>
+
+      <div class="footer-meta">
+        <span>NeuroFive Solutions · Week 2</span>
+        <span>Internee ID: NFS-2607-0324</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/static/js/auth.js" defer></script>
+</body>
+</html>

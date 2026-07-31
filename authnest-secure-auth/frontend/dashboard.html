@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>Protected Dashboard | AuthNest</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/static/css/styles.css" />
+</head>
+
+<body class="dashboard-body">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/dashboard" aria-label="AuthNest dashboard">
+        <span class="brand-mark" aria-hidden="true">AN</span>
+        <span>AuthNest</span>
+      </a>
+
+      <div class="header-meta">
+        <span class="protected-label">
+          <span class="lock-dot">✓</span>
+          Protected session
+        </span>
+        <button id="logoutButton" class="button button-danger button-small" type="button">
+          Logout
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="dashboard-main">
+    <div class="container">
+      <section class="dashboard-hero">
+        <div>
+          <span class="eyebrow">Protected dashboard</span>
+          <h1>Welcome, <span id="welcomeName">member</span>.</h1>
+          <p>
+            This page and its data are available only while a valid JWT session
+            is attached to the request.
+          </p>
+        </div>
+
+        <div class="session-card">
+          <span class="session-icon">✓</span>
+          <div>
+            <strong>Authentication verified</strong>
+            <span>JWT cookie accepted by FastAPI</span>
+          </div>
+        </div>
+      </section>
+
+      <div id="dashboardMessage" class="form-message" role="status" aria-live="polite"></div>
+
+      <section id="dashboardLoading" class="dashboard-loading" aria-live="polite">
+        <div class="dashboard-spinner"></div>
+        <h2>Loading protected account data...</h2>
+        <p>The frontend is making an authenticated backend request.</p>
+      </section>
+
+      <section id="dashboardContent" class="dashboard-content hidden">
+        <div class="summary-grid">
+          <article>
+            <span>Account status</span>
+            <strong id="accountStatus">—</strong>
+            <small>Verified by protected API</small>
+          </article>
+          <article>
+            <span>Account age</span>
+            <strong><span id="accountAge">0</span> days</strong>
+            <small>Calculated on the backend</small>
+          </article>
+          <article>
+            <span>Session duration</span>
+            <strong><span id="sessionMinutes">0</span> min</strong>
+            <small>JWT expiration time</small>
+          </article>
+          <article>
+            <span>Registered users</span>
+            <strong id="registeredUsers">0</strong>
+            <small>Stored in SQLite</small>
+          </article>
+        </div>
+
+        <div class="dashboard-grid">
+          <article class="profile-card">
+            <div class="card-heading">
+              <div>
+                <span>Account profile</span>
+                <h2>Your protected information</h2>
+              </div>
+              <span id="profileInitials" class="profile-avatar">AN</span>
+            </div>
+
+            <dl class="profile-details">
+              <div>
+                <dt>Full name</dt>
+                <dd id="profileName">—</dd>
+              </div>
+              <div>
+                <dt>Email address</dt>
+                <dd id="profileEmail">—</dd>
+              </div>
+              <div>
+                <dt>Account created</dt>
+                <dd id="createdAt">—</dd>
+              </div>
+              <div>
+                <dt>Last login</dt>
+                <dd id="lastLogin">—</dd>
+              </div>
+            </dl>
+          </article>
+
+          <article class="security-card">
+            <div class="card-heading">
+              <div>
+                <span>Security details</span>
+                <h2>How this session is protected</h2>
+              </div>
+              <span class="shield-icon">◆</span>
+            </div>
+
+            <div class="security-detail-list">
+              <div>
+                <span>Password storage</span>
+                <strong id="passwordStorage">—</strong>
+              </div>
+              <div>
+                <span>Authentication method</span>
+                <strong id="authenticationMethod">—</strong>
+              </div>
+              <div>
+                <span>Token storage</span>
+                <strong id="tokenStorage">—</strong>
+              </div>
+            </div>
+
+            <div class="protected-test">
+              <strong>Protected route test</strong>
+              <p>
+                Log out, then manually enter
+                <code>http://127.0.0.1:8000/dashboard</code>. The backend will
+                redirect you to login.
+              </p>
+            </div>
+          </article>
+        </div>
+
+        <section class="flow-complete">
+          <span class="flow-complete-icon">✓</span>
+          <div>
+            <h2>Authentication flow completed</h2>
+            <p>
+              Signup, login, protected API access, protected-page access, and
+              session verification are working.
+            </p>
+          </div>
+          <button id="secondaryLogoutButton" class="button button-secondary" type="button">
+            Test logout
+          </button>
+        </section>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <a class="brand footer-brand" href="/dashboard">
+          <span class="brand-mark" aria-hidden="true">AN</span>
+          <span>AuthNest</span>
+        </a>
+        <p>This protected page requires an authenticated account.</p>
+      </div>
+
+      <div class="footer-meta">
+        <span>NeuroFive Solutions · Week 2</span>
+        <span>Internee ID: NFS-2607-0324</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/static/js/dashboard.js" defer></script>
+</body>
+</html>
